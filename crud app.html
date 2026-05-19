@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amit Foods | Premium Restaurant & Delivery</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure custom colors and dark mode configuration for Tailwind
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons for a premium look -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- 1. BRAND & THEME DESIGN: NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Restaurant Name -->
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid : fa-utensils text-amber-500 text-2xl"></i>
+                <span class="text-2xl font-black tracking-wider text-gray-900 dark:text-white">
+                    AMIT <span class="text-amber-500">FOODS</span>
+                </span>
+            </div>
+
+            <!-- Navigation Links & Theme Switcher -->
+            <nav class="flex items-center space-x-6">
+                <a href="#menu-section" class="font-medium hover:text-amber-500 transition-colors">Menu</a>
+                <a href="#orders-section" class="font-medium hover:text-amber-500 transition-colors relative">
+                    My Orders
+                    <span id="order-badge" class="hidden absolute -top-2 -right-4 bg-amber-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </a>
+                
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all focus:outline-none" aria-label="Toggle Theme">
+                    <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+        
+        <!-- Hero Welcome Section -->
+        <section class="text-center py-8 space-y-4">
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                Experience Culinary Excellence Delievered
+            </h1>
+            <p class="max-w-2xl mx-auto text-gray-500 dark:text-gray-400 text-lg">
+                Fresh ingredients, handcrafted recipes, and blazing fast delivery straight to your doorstep.
+            </p>
+        </section>
+
+        <!-- 3. CORE FEATURES: READ (MENU DISPLAY) -->
+        <section id="menu-section" class="scroll-mt-24">
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-5 mb-8">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Our Signature Menu</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Select your favorite dishes to place an instant order</p>
+            </div>
+
+            <!-- Menu Grid Layout -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- JavaScript dynamically populates items here -->
+            </div>
+        </section>
+
+        <!-- 3. CORE FEATURES: READ, UPDATE, DELETE (MY ORDERS MANAGEMENT) -->
+        <section id="orders-section" class="scroll-mt-24">
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-5 mb-8">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Your Live Orders</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Monitor, adjust details, or cancel your active deliveries</p>
+            </div>
+
+            <!-- Empty State / Orders List -->
+            <div id="orders-container" class="bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 transition-colors duration-300">
+                <div id="empty-orders-view" class="text-center py-12 space-y-3">
+                    <i class="fa-solid fa-receipt text-gray-300 dark:text-gray-700 text-5xl"></i>
+                    <p class="text-gray-500 dark:text-gray-400 font-medium">No active orders placed yet.</p>
+                    <a href="#menu-section" class="inline-block text-amber-500 font-semibold text-sm hover:underline">Browse menu and order now &rarr;</a>
+                </div>
+                
+                <div id="active-orders-list" class="hidden divide-y divide-gray-200 dark:divide-gray-800">
+                    <!-- Dynamic orders populate here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3. CORE FEATURES: CREATE / UPDATE MODAL DIALOGUE -->
+    <div id="order-modal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300 flex items-center justify-center p-4">
+        <!-- Backdrop Backdrop Blur Overlay -->
+        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm"></div>
+        
+        <!-- Modal Content Box -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative z-10 transform scale-95 transition-transform duration-300 border border-gray-100 dark:border-gray-700">
+            <div class="flex items-center justify-between mb-6">
+                <h3 id="modal-title" class="text-xl font-bold text-gray-900 dark:text-white">Place Your Order</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Submission Form -->
+            <form id="order-form" class="space-y-4">
+                <input type="hidden" id="form-item-id">
+                <input type="hidden" id="form-edit-order-id">
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">Item Selected</label>
+                    <input type="text" id="form-item-name" disabled class="w-full px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 font-medium text-gray-600 dark:text-gray-300 border border-transparent">
+                </div>
+                <div>
+                    <label for="form-user-name" class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">Your Full Name</label>
+                    <input type="text" id="form-user-name" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">Price Per Unit</label>
+                        <div id="form-item-price" class="px-4 py-2 font-bold text-amber-500 bg-amber-500/10 rounded-lg">₹0</div>
+                    </div>
+                    <div>
+                        <label for="form-quantity" class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">Quantity</label>
+                        <input type="number" id="form-quantity" min="1" max="20" value="1" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label for="form-address" class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">Delivery Address</label>
+                    <textarea id="form-address" rows="3" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all"></textarea>
+                </div>
+
+                <button type="submit" id="form-submit-btn" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-lg shadow-md hover:shadow-lg transition-all mt-2">
+                    Confirm Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. OWNER DETAILS: FOOTER DESIGN -->
+    <footer class="bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 py-10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+            <div class="text-center md:text-left">
+                <p class="text-lg font-bold text-gray-900 dark:text-white">Amit Foods</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">&copy; 2026 Amit Foods. All Rights Reserved.</p>
+            </div>
+            
+            <!-- Target Owner Demographics Area -->
+            <div class="bg-gray-50 dark:bg-gray-900 px-6 py-4 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row sm:space-x-8 space-y-2 sm:space-y-0 text-sm">
+                <div class="flex items-center space-x-2 text-gray-600 dark:text-gray-400">
+                    <i class="fa-solid fa-user text-amber-500"></i>
+                    <span>Owner: <strong>Amit Roy</strong></span>
+                </div>
+                <div class="flex items-center space-x-2 text-gray-600 dark:text-gray-400">
+                    <i class="fa-solid fa-phone text-amber-500"></i>
+                    <a href="tel:8918859958" class="hover:underline">8918859958</a>
+                </div>
+                <div class="flex items-center space-x-2 text-gray-600 dark:text-gray-400">
+                    <i class="fa-solid fa-envelope text-amber-500"></i>
+                    <a href="mailto:amitroy89188@gmail.com" class="hover:underline">amitroy89188@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIC APPLICATION CONTROL SCRIPT -->
+    <script>
+        // Mock Database Array representing available food options (READ)
+        const menuItems = [
+            { id: 1, title: 'Crispy Premium Chicken Burger', desc: 'Toasted brioche buns with a juicy golden chicken patty, custom spice blends, and melted cheddar.', price: 189, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=60' },
+            { id: 2, title: 'Classic Margherita Pizza', desc: 'Fresh mozzarella cheese melted over house-made artisanal rich tomato basil marinara sauce base.', price: 299, img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=500&auto=format&fit=crop&q=60' },
+            { id: 3, title: 'Authentic Hakka Noodles Trio', desc: 'Wok-tossed noodles mixed with crisp garden vegetables, shredded chicken, and savory soy infusions.', price: 159, img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500&auto=format&fit=crop&q=60' },
+            { id: 4, title: 'Royal Hyderabadi Dum Biryani', desc: 'Slow-cooked fragrant long-grain basmati rice layered with aromatic spices and tender marinated meat.', price: 249, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&auto=format&fit=crop&q=60' },
+            { id: 5, title: 'Stuffed Steamed Dumplings', desc: 'Perfectly thin wrapper skins stuffed with a rich filling of spiced minced greens and chives.', price: 119, img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500&auto=format&fit=crop&q=60' },
+            { id: 6, title: 'Velvety Choco Lava Fondant', desc: 'Rich warm cocoa cake structure with an explicitly liquid dark chocolate molten core center.', price: 99, img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&auto=format&fit=crop&q=60' }
+        ];
+
+        // Global State Array initialized from local persistence storage memory
+        let currentOrders = JSON.parse(localStorage.getItem('amit_foods_orders')) || [];
+
+        // Application Startup Initialization
+        document.addEventListener("DOMContentLoaded", () => {
+            renderMenu();
+            renderOrders();
+            initTheme();
+            
+            // Event listener setup for submission pipelines
+            document.getElementById('order-form').addEventListener('submit', handleFormSubmit);
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+        });
+
+        // Theme Setup Utility
+        function initTheme() {
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = "fa-solid fa-sun text-lg";
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = "fa-solid fa-moon text-lg";
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').className = isDark ? "fa-solid fa-sun text-lg" : "fa-solid fa-moon text-lg";
+        }
+
+        // READ: Display Menu Cards
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = menuItems.map(item => `
+                <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all flex flex-col group">
+                    <div class="h-48 overflow-hidden relative bg-gray-100">
+                        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 loading="lazy"">
+                        <span class="absolute top-3 right-3 bg-white/90 dark:bg-gray-900/90 font-bold text-amber-500 px-3 py-1 rounded-full text-sm shadow-sm backdrop-blur-sm">₹${item.price}</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-900 dark:text-white group-hover:text-amber-500 transition-colors">${item.title}</h3>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">${item.desc}</p>
+                        </div>
+                        <!-- CREATE Trigger Action Button -->
+                        <button onclick="openOrderModal(${item.id})" class="w-full bg-gray-900 hover:bg-amber-500 text-white dark:bg-gray-700 dark:hover:bg-amber-500 font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-bag-shopping text-sm"></i>
+                            <span>Order Now</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // READ: Display Live Order Entries
+        function renderOrders() {
+            const emptyState = document.getElementById('empty-orders-view');
+            const activeList = document.getElementById('active-orders-list');
+            const badge = document.getElementById('order-badge');
+
+            // Save state to localStorage dynamically
+            localStorage.setItem('amit_foods_orders', JSON.stringify(currentOrders));
+
+            // Update Navbar item counter badge elements
+            if(currentOrders.length > 0) {
+                badge.textContent = currentOrders.length;
+                badge.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                activeList.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                activeList.classList.add('hidden');
+                return;
+            }
+
+            activeList.innerHTML = currentOrders.map(order => {
+                const itemDetails = menuItems.find(m => m.id === order.itemId);
+                return `
+                    <div class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-emerald-500/10 text-emerald-500 text-xs px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Active Delivery
+                                </span>
+                                <span class="text-xs text-gray-400 font-mono">ID: #${order.id}</span>
+                            </div>
+                            <h4 class="font-bold text-gray-900 dark:text-white">${itemDetails ? itemDetails.title : 'Unknown Dish'}</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                Ordered by: <span class="font-medium text-gray-700 dark:text-gray-300">${order.userName}</span> &middot; Qty: <span class="font-bold">${order.quantity}</span>
+                            </p>
+                            <p class="text-xs text-gray-400 dark:text-gray-500">
+                                <i class="fa-solid fa-location-dot text-amber-500"></i> Deliver to: ${order.address}
+                            </p>
+                        </div>
+                        <div class="flex sm:flex-col items-end justify-between w-full sm:w-auto sm:space-y-2 pt-2 sm:pt-0">
+                            <span class="text-lg font-black text-gray-900 dark:text-white">₹${order.totalPrice}</span>
+                            
+                            <!-- UPDATE & DELETE BUTTON SUITE -->
+                            <div class="flex space-x-2">
+                                <button onclick="openEditModal('${order.id}')" class="px-3 py-1.5 bg-gray-100 hover:bg-amber-500 hover:text-white dark:bg-gray-800 dark:hover:bg-amber-500 text-gray-600 dark:text-gray-300 text-xs font-semibold rounded-lg transition-all flex items-center space-x-1">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    <span>Edit</span>
+                                </button>
+                                <button onclick="cancelOrder('${order.id}')" class="px-3 py-1.5 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white text-xs font-semibold rounded-lg transition-all flex items-center space-x-1">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    <span>Cancel</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // CREATE Modal Preparation Context
+        function openOrderModal(itemId) {
+            const item = menuItems.find(m => m.id === itemId);
+            if (!item) return;
+
+            document.getElementById('modal-title').textContent = "Place New Order";
+            document.getElementById('form-item-id').value = item.id;
+            document.getElementById('form-edit-order-id').value = ""; // Clear any edit flags
+            document.getElementById('form-item-name').value = item.title;
+            document.getElementById('form-item-price').textContent = `₹${item.price}`;
+            document.getElementById('form-quantity').value = "1";
+            document.getElementById('form-user-name').value = "";
+            document.getElementById('form-address').value = "";
+            document.getElementById('form-submit-btn').textContent = "Confirm Order";
+
+            toggleModalVisibility(true);
+        }
+
+        // UPDATE Modal Preparation Context
+        function openEditModal(orderId) {
+            const order = currentOrders.find(o => o.id === orderId);
+            if (!order) return;
+
+            const item = menuItems.find(m => m.id === order.itemId);
+
+            document.getElementById('modal-title').textContent = "Modify Active Order";
+            document.getElementById('form-item-id').value = order.itemId;
+            document.getElementById('form-edit-order-id').value = order.id;
+            document.getElementById('form-item-name').value = item ? item.title : 'Selected Dish';
+            document.getElementById('form-item-price').textContent = `₹${order.totalPrice / order.quantity}`;
+            document.getElementById('form-quantity').value = order.quantity;
+            document.getElementById('form-user-name').value = order.userName;
+            document.getElementById('form-address').value = order.address;
+            document.getElementById('form-submit-btn').textContent = "Save Changes";
+
+            toggleModalVisibility(true);
+        }
+
+        function closeModal() {
+            toggleModalVisibility(false);
+        }
+
+        function toggleModalVisibility(show) {
+            const modal = document.getElementById('order-modal');
+            const contentBox = modal.querySelector('.bg-white');
+            if (show) {
+                modal.classList.remove('invisible', 'opacity-0');
+                contentBox.classList.remove('scale-95');
+                contentBox.classList.add('scale-100');
+            } else {
+                modal.classList.add('invisible', 'opacity-0');
+                contentBox.classList.remove('scale-100');
+                contentBox.classList.add('scale-95');
+            }
+        }
+
+        // CREATE & UPDATE execution pipeline handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const itemId = parseInt(document.getElementById('form-item-id').value);
+            const editOrderId = document.getElementById('form-edit-order-id').value;
+            const userName = document.getElementById('form-user-name').value.trim();
+            const quantity = parseInt(document.getElementById('form-quantity').value);
+            const address = document.getElementById('form-address').value.trim();
+            
+            const item = menuItems.find(m => m.id === itemId);
+            const totalPrice = item ? item.price * quantity : 0;
+
+            if (editOrderId) {
+                // Execute UPDATE flow targeting matching array elements
+                currentOrders = currentOrders.map(order => {
+                    if (order.id === editOrderId) {
+                        return { ...order, userName, quantity, address, totalPrice };
+                    }
+                    return order;
+                });
+            } else {
+                // Execute CREATE flow injecting generated random record ID mapping
+                const newOrder = {
+                    id: 'ORD' + Math.floor(100000 + Math.random() * 900000),
+                    itemId,
+                    userName,
+                    quantity,
+                    address,
+                    totalPrice
+                };
+                currentOrders.push(newOrder);
+            }
+
+            renderOrders();
+            closeModal();
+        }
+
+        // DELETE Order Implementation Logic Flow
+        function cancelOrder(orderId) {
+            // Native UI confirmation step modal logic
+            if (confirm("Are you absolutely sure you want to cancel this order from Amit Foods?")) {
+                currentOrders = currentOrders.filter(order => order.id !== orderId);
+                renderOrders();
+            }
+        }
+    </script>
+</body>
+</html>
